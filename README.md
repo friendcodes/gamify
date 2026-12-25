@@ -59,3 +59,12 @@ Each region has distinct locations and enemy encounters. The final boss becomes 
 
 Progress is stored locally in \`gamify-save.json\` beside the script. Autosave is enabled by default. Before overwriting an existing save, the game creates \`gamify-save.backup.json\`. These files are generated at runtime and should not be committed to Git.
 
+## heck your release
+
+Reviewers install your script from the release, so it should look something like this:
+
+1. **1**It's published, not a draft
+2. **2**Its notes say how to install your script (a video alone isn't enough)
+3. **3**Your script's attached, or linked from the notes
+
+**nextback**
