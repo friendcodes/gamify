@@ -59,24 +59,27 @@ Each region has distinct locations and enemy encounters. The final boss becomes 
 
 Progress is stored locally in \`gamify-save.json\` beside the script. Autosave is enabled by default. Before overwriting an existing save, the game creates \`gamify-save.backup.json\`. These files are generated at runtime and should not be committed to Git.
 
-## heck your release
+## Installation
 
-Reviewers install your script from the release, so it should look something like this:
+GAMIFY runs in PowerShell 5.1 or later on Windows. No additional modules are required.
 
-1. **1**It's published, not a draft
-2. **2**Its notes say how to install your script (a video alone isn't enough)
-3. **3**Your script's attached, or linked from the notes
+1. Download `gamify.ps1` from the latest release, or download it directly from the repository:
 
-**nextback**
+   ```powershell
+   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/friendcodes/gamify/main/gamify.ps1" -OutFile "gamify.ps1"
+   ```
 
-**v1.0.0latest1**
+2. Open PowerShell in the folder where you saved the file and run:
 
-**Install**
+   ```powershell
+   .\gamify.ps1
+   ```
 
-\`curl -fsSL https://example.com/install.sh | bash\`
+If PowerShell blocks the script because of your execution policy, you can run it for this session with:
 
-**2**
+```powershell
+powershell -ExecutionPolicy Bypass -File .\gamify.ps1
+```
 
-**Assets**
+Your progress is saved in `gamify-save.json` in the same folder as the script. Keep that file if you want to preserve your save.
 
-install.sh
