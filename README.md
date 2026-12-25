@@ -68,3 +68,15 @@ Reviewers install your script from the release, so it should look something like
 3. **3**Your script's attached, or linked from the notes
 
 **nextback**
+
+**v1.0.0latest1**
+
+**Install**
+
+\`curl -fsSL https://example.com/install.sh | bash\`
+
+**2**
+
+**Assets**
+
+install.sh
