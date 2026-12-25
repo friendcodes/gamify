@@ -103,7 +103,7 @@ The game is intentionally self-contained in one script to make it easy to run, s
 - Town reputation and faction questlines
 - More crafting recipes and item effects
 - Pester unit tests and GitHub Actions validation
-- Localization and accessibility options
+- Localization and accessibility options.
 
 ## License
 
