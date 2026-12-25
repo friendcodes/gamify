@@ -73,6 +73,22 @@ function Save-Game {
         Write-Host 'Progress saved.' -ForegroundColor Green
     } catch {Write-Host "Save failed: $($_.Exception.Message)" -ForegroundColor Red}
 }
+function ConvertTo-HashtableDeep($Value) {
+    if($null -eq $Value){return $null}
+    if($Value -is [System.Array]){
+        $items=@();foreach($item in $Value){$items += ,(ConvertTo-HashtableDeep $item)}
+        return ,$items
+    }
+    if($Value -is [System.Collections.IDictionary]){
+        $result=@{};foreach($key in $Value.Keys){$result[$key]=ConvertTo-HashtableDeep $Value[$key]}
+        return $result
+    }
+    if($Value -is [System.Management.Automation.PSCustomObject]){
+        $result=@{};foreach($property in $Value.PSObject.Properties){$result[$property.Name]=ConvertTo-HashtableDeep $property.Value}
+        return $result
+    }
+    return $Value
+}
 function Load-Game {
     if(-not(Test-Path $script:SavePath)){return $false}
     foreach($path in @($script:SavePath,$script:BackupPath)){
@@ -80,7 +96,7 @@ function Load-Game {
         try {
             $loaded=Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
             $base=New-Player
-            foreach($key in $base.Keys){if($null -ne $loaded.PSObject.Properties[$key]){$base[$key]=$loaded.$key}}
+            foreach($key in $base.Keys){if($null -ne $loaded.PSObject.Properties[$key]){$base[$key]=ConvertTo-HashtableDeep $loaded.$key}}
             foreach($key in @('Materials','Inventory','Skills','Quests','Achievements','Bestiary','Settings')){if($null -eq $base[$key]){$base[$key]=@{}}}
             $script:P=$base
             if($path -eq $script:BackupPath){Write-Host 'Recovered from backup save.' -ForegroundColor Yellow}
@@ -95,8 +111,8 @@ function Header([string]$Text) {
     Write-Host ''; Write-Host ('='*58) -ForegroundColor Cyan
     Write-Host "  $Text" -ForegroundColor Cyan; Write-Host ('='*58) -ForegroundColor Cyan
 }
-function Get-WeaponATK {[int](Get-Weapons)[$script:P.Weapon].ATK}
-function Get-ArmorDEF {[int](Get-Armors)[$script:P.Armor].DEF}
+function Get-WeaponATK {$items=Get-Weapons;return [int]$items[$script:P.Weapon].ATK}
+function Get-ArmorDEF {$items=Get-Armors;return [int]$items[$script:P.Armor].DEF}
 function Status {
     Header 'CHARACTER STATUS'
     Write-Host "$($script:P.Name) | Level $($script:P.Level) | Day $($script:P.Day)" -ForegroundColor Cyan
@@ -241,7 +257,7 @@ function Shop {
     while($true){
         Header "MERCHANT - $($script:P.Gold) GOLD";for($i=0;$i -lt $stock.Count;$i++){Write-Host "[$($i+1)] $($stock[$i].Name) - $($stock[$i].Cost) gold"};Write-Host '[0] Leave'
         $c=Read-Host 'Buy';if($c -eq '0'){return}
-        $n=0;if(-not[int]::TryParse($c,[ref]$n) -or $n -lt 1 -or $n -gt $stock.Count){Write-Host 'Invalid choice.';continue}
+        $n=0;if(-not [int]::TryParse($c,[ref]$n) -or $n -lt 1 -or $n -gt $stock.Count){Write-Host 'Invalid choice.';continue}
         $item=$stock[$n-1];if($script:P.Gold -lt $item.Cost){Write-Host 'Not enough gold.';continue}
         $script:P.Gold-=$item.Cost
         if($item.Kind -eq 'potion'){$script:P.Potions++}
