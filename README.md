@@ -1,3 +1,4 @@
+<img width="671" height="571" alt="image" src="https://github.com/user-attachments/assets/fe72501d-9dc8-47af-9b17-a7f112166ce0" />
 ## Commands
 
 | Command | Description |
